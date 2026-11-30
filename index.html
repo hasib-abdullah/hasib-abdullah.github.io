@@ -5,78 +5,195 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abdullah Al Hasib</title>
 <meta name="description" content="Abdullah Al Hasib: HCI and accessibility research, with a background in machine learning. BSc CSE, AIUB.">
+<meta name="color-scheme" content="light dark">
 <style>
   :root{
-    --ink:#1d2326; --soft:#5b6469; --faint:#8a9297; --line:#e3e6e8;
-    --paper:#ffffff; --tint:#f5f7f7; --accent:#1f6f6a;
+    --ink:#17201f; --soft:#4f5b5a; --faint:#5f6b6a; --line:#dfe7e5;
+    --page:#f2f6f5; --card:#ffffff; --tint:#eef4f2;
+    --accent:#1b6b64; --accent-strong:#0f4d48; --chip:#e2f0ec; --chip-ink:#175c55;
+    --nav:#0d2b29; --nav-ink:#e6f2ef;
+    --band-a:#0d2b29; --band-b:#1b6b64; --band-c:#3d8a62;
+    --shadow:0 1px 2px rgba(13,43,41,.06), 0 6px 18px rgba(13,43,41,.07);
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --ink:#e4ecea; --soft:#b2c0bd; --faint:#93a3a0; --line:#2a3836;
+      --page:#0f1716; --card:#162120; --tint:#1b2826;
+      --accent:#6cc4b8; --accent-strong:#8fd6cc; --chip:#1f3532; --chip-ink:#9fdcd2;
+      --nav:#0a1312; --nav-ink:#d7e7e3;
+      --band-a:#0a1f1d; --band-b:#14504a; --band-c:#24613f;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.25);
+    }
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
-  body{margin:0; background:var(--paper); color:var(--ink);
-       font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-  main{max-width:760px; margin:0 auto; padding:56px 24px 72px}
+  @media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
+  body{margin:0; background:var(--page); color:var(--ink); font:17px/1.65 var(--sans)}
   a{color:var(--accent); text-decoration-thickness:1px; text-underline-offset:2px}
-  a:hover{text-decoration-thickness:2px}
-  h1{font:600 38px/1.15 Georgia,"Times New Roman",serif; margin:0 0 6px; letter-spacing:-.01em}
-  .role{color:var(--soft); margin:0 0 14px}
-  .links{display:flex; flex-wrap:wrap; gap:6px 18px; margin:0; padding:0; list-style:none; font-size:15px}
-  h2{font:600 13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-     text-transform:uppercase; letter-spacing:.12em; color:var(--faint);
-     margin:52px 0 16px; padding-bottom:8px; border-bottom:1px solid var(--line)}
+  a:hover{color:var(--accent-strong); text-decoration-thickness:2px}
+  :focus-visible{outline:3px solid #f2b84b; outline-offset:2px; border-radius:4px}
+  .skip{position:absolute; left:12px; top:-60px; z-index:20; background:var(--card); color:var(--ink);
+        padding:8px 14px; border-radius:6px; box-shadow:var(--shadow)}
+  .skip:focus{top:10px}
+
+  /* top navigation */
+  .topnav{position:sticky; top:0; z-index:10; background:var(--nav); color:var(--nav-ink)}
+  .topnav .wrap{max-width:1140px; margin:0 auto; padding:0 24px; height:58px;
+                display:flex; align-items:center; justify-content:space-between; gap:20px}
+  .brand{color:var(--nav-ink); text-decoration:none; font:600 18px/1 var(--serif); letter-spacing:.01em; white-space:nowrap}
+  .brand:hover{color:#fff}
+  .topnav ul{display:flex; gap:4px; margin:0; padding:0; list-style:none; overflow-x:auto; scrollbar-width:none}
+  .topnav ul::-webkit-scrollbar{display:none}
+  .topnav ul a{display:block; padding:8px 12px; border-radius:8px; color:var(--nav-ink);
+               text-decoration:none; font-size:15px; white-space:nowrap}
+  .topnav ul a:hover{background:rgba(255,255,255,.1); color:#fff}
+  .topnav ul a.cv{border:1px solid rgba(255,255,255,.35)}
+
+  /* decorative band */
+  .band{height:190px;
+        background:
+          radial-gradient(rgba(255,255,255,.10) 1px, transparent 1.4px) 0 0/18px 18px,
+          linear-gradient(120deg,var(--band-a) 0%,var(--band-b) 55%,var(--band-c) 100%)}
+
+  /* layout */
+  .layout{max-width:1140px; margin:-120px auto 0; padding:0 24px 64px;
+          display:grid; grid-template-columns:312px minmax(0,1fr); gap:28px; align-items:start}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow)}
+
+  /* profile sidebar */
+  .profile{position:sticky; top:82px; padding:28px 24px 24px; text-align:center}
+  .portrait{display:block; width:184px; height:184px; margin:0 auto 18px; border-radius:50%; object-fit:cover;
+            border:5px solid var(--card); box-shadow:0 0 0 2px var(--accent), var(--shadow); background:var(--tint)}
+  h1{font:600 28px/1.2 var(--serif); margin:0 0 8px; letter-spacing:-.005em}
+  .role{color:var(--soft); font-size:15px; line-height:1.5; margin:0 0 14px}
+  .seeking{display:inline-block; margin:0 0 18px; padding:5px 12px; border-radius:999px;
+           background:var(--chip); color:var(--chip-ink); font-size:13.5px; font-weight:600}
+  .links{margin:0; padding:16px 0 0; list-style:none; border-top:1px solid var(--line); text-align:left; font-size:15px}
+  .links li{margin:0}
+  .links a{display:flex; align-items:center; gap:10px; padding:7px 6px; border-radius:8px; text-decoration:none; color:var(--ink);
+           overflow-wrap:anywhere}
+  .links a:hover{background:var(--tint); color:var(--accent-strong)}
+  .ico{flex:0 0 28px; width:28px; height:28px; border-radius:7px; display:grid; place-items:center;
+       background:var(--chip); color:var(--chip-ink); font:700 11.5px/1 var(--sans); letter-spacing:-.02em}
+  .ico svg{width:16px; height:16px}
+  .links a.email{font-size:14px}
+  .ico.orcid{background:#a6ce39; color:#fff}
+  .ico.rg{background:#00b3a1; color:#fff}
+  .ico.li{background:#0a66c2; color:#fff}
+
+  /* main content */
+  .content{display:flex; flex-direction:column; gap:24px}
+  section.card{padding:30px 34px 26px; scroll-margin-top:80px}
+  h2{display:flex; align-items:center; gap:12px; font:600 22px/1.25 var(--serif); margin:0 0 18px; color:var(--ink)}
+  h2::before{content:""; width:6px; height:24px; border-radius:3px; background:linear-gradient(var(--band-b),var(--band-c))}
   p{margin:0 0 12px}
-  .project{margin:0 0 40px}
-  .project h3{font:600 21px/1.3 Georgia,"Times New Roman",serif; margin:0 0 4px}
-  .meta{color:var(--soft); font-size:15px; margin:0 0 12px}
+  .interests{margin-top:16px; padding:14px 16px; border-radius:10px; background:var(--tint); border-left:4px solid var(--accent)}
+  .interests p{margin:0}
+
+  .project{padding:26px 0 24px; border-top:1px solid var(--line)}
+  .project:first-of-type{padding-top:4px; border-top:0}
+  .project:last-child{padding-bottom:4px}
+  .project .tags{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px; padding:0; list-style:none}
+  .project .tags li{margin:0; padding:2px 10px; border-radius:999px; background:var(--chip); color:var(--chip-ink); font-size:12.5px; font-weight:600; letter-spacing:.02em}
+  .project h3{font:600 21px/1.3 var(--serif); margin:0 0 6px}
+  .meta{color:var(--soft); font-size:15px; margin:0 0 14px}
   .project ul{margin:8px 0 0; padding-left:20px}
   .project li{margin:0 0 6px}
-  .label{font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--faint); margin:14px 0 2px}
+  .label{font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--accent); margin:18px 0 4px}
   figure{margin:16px 0 18px}
-  figure img{display:block; width:100%; height:auto; border-radius:6px; border:1px solid var(--line); background:var(--tint)}
+  figure img{display:block; width:100%; height:auto; border-radius:10px; border:1px solid var(--line); background:var(--tint)}
   figcaption{font-size:14px; color:var(--soft); margin-top:8px}
-  figure.video video{display:block; width:auto; height:auto; max-width:100%; max-height:72vh; margin:0 auto; border-radius:6px; border:1px solid var(--line); background:#000}
+  figure.video{padding:16px; border-radius:12px; background:var(--tint); border:1px solid var(--line)}
+  figure.video video{display:block; width:auto; height:auto; max-width:100%; max-height:72vh; margin:0 auto; border-radius:8px; background:#000}
   figure.video figcaption{text-align:center}
-  .ongoing{margin:0; padding-left:20px}
-  .ongoing li{margin:0 0 6px}
-  .pub{margin:0 0 18px}
+
+  .ongoing{margin:0; padding:0; list-style:none; display:grid; gap:10px}
+  .ongoing li{padding:12px 16px; border-radius:10px; background:var(--tint); border-left:4px solid var(--band-c)}
+
+  .pub{margin:0; padding:16px 18px; border-radius:10px; background:var(--tint); border:1px solid var(--line)}
   .pub .venue{color:var(--soft)}
-  .skills{display:grid; grid-template-columns:170px 1fr; gap:6px 16px; margin:0}
-  .skills dt{font-weight:600}
+
+  .skills{display:grid; grid-template-columns:170px 1fr; gap:10px 18px; margin:0}
+  .skills dt{font-weight:600; color:var(--accent-strong)}
   .skills dd{margin:0; color:var(--ink)}
-  footer{margin-top:56px; padding-top:16px; border-top:1px solid var(--line); color:var(--faint); font-size:14px}
+
+  footer{text-align:center; color:var(--faint); font-size:14px; padding:8px 0 0}
+
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr; margin-top:-130px}
+    .profile{position:static; max-width:560px; width:100%; margin:0 auto}
+    .links{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 6px}
+    .links a{padding:6px 8px}
+  }
   @media (max-width:560px){
-    main{padding:36px 18px 56px}
-    h1{font-size:31px}
+    body{font-size:16.5px}
+    .topnav .wrap{padding:0 14px; height:54px}
+    .brand{display:none}
+    .topnav ul{width:100%; justify-content:space-between}
+    .topnav ul a{padding:8px 9px; font-size:14.5px}
+    .band{height:170px}
+    .layout{padding:0 14px 48px; gap:18px}
+    .portrait{width:144px; height:144px}
+    h1{font-size:26px}
+    section.card{padding:24px 20px 20px}
     .skills{grid-template-columns:1fr; gap:0}
     .skills dd{margin-bottom:10px}
+    figure.video{padding:10px}
   }
 </style>
 </head>
 <body>
-<main>
+<a class="skip" href="#content">Skip to content</a>
 
-<header>
+<nav class="topnav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">Abdullah Al Hasib</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a class="cv" href="Abdullah_Al_Hasib_CV.pdf">CV</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="band" aria-hidden="true"></div>
+
+<div class="layout" id="top">
+
+<aside class="card profile" aria-label="Profile">
+  <img class="portrait" src="profile.jpg" width="640" height="640" alt="Photo of Abdullah Al Hasib">
   <h1>Abdullah Al Hasib</h1>
   <p class="role">BSc in Computer Science and Engineering, American International University&ndash;Bangladesh (AIUB), Dhaka</p>
+  <p class="seeking">Seeking MSc / PhD &middot; Fall 2027</p>
   <ul class="links">
-    <li><a href="mailto:hasib.abdullah82@gmail.com">hasib.abdullah82@gmail.com</a></li>
-    <li><a href="Abdullah_Al_Hasib_CV.pdf">CV (PDF)</a></li>
-    <li><a href="https://www.researchgate.net/profile/Abdullah-Hasib-11">ResearchGate</a></li>
-    <li><a href="https://orcid.org/0009-0000-7159-0763">ORCID</a></li>
-    <li><a href="https://www.linkedin.com/in/abdullah-al-hasib-9115a2232">LinkedIn</a></li>
+    <li><a class="email" href="mailto:hasib.abdullah82@gmail.com"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>hasib.abdullah82<wbr>@gmail.com</a></li>
+    <li><a href="Abdullah_Al_Hasib_CV.pdf"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>CV (PDF)</a></li>
+    <li><a href="https://www.researchgate.net/profile/Abdullah-Hasib-11"><span class="ico rg" aria-hidden="true">RG</span>ResearchGate</a></li>
+    <li><a href="https://orcid.org/0009-0000-7159-0763"><span class="ico orcid" aria-hidden="true">iD</span>ORCID</a></li>
+    <li><a href="https://www.linkedin.com/in/abdullah-al-hasib-9115a2232"><span class="ico li" aria-hidden="true">in</span>LinkedIn</a></li>
   </ul>
-</header>
+</aside>
 
-<section>
+<main class="content" id="content">
+
+<section class="card" id="about">
   <h2>About</h2>
   <p>I work in human-computer interaction and accessibility, with a background in machine learning. I designed and built a low-cost, shape-coded tactile controller that helps blind and low-vision people find computer controls by touch, and evaluated it with 16 blind and low-vision participants. My undergraduate thesis applied machine learning to multimodal physiological signals to predict when a therapist needs to step in with a child with autism. I am also a co-author of a journal paper on nuclei segmentation in histopathology images, now under review at <em>Array</em> (Elsevier).</p>
   <p>I am looking for a funded, thesis-based MSc or PhD position starting in Fall 2027.</p>
-  <p><strong>Interests:</strong> accessibility and assistive technology; tangible and non-visual interaction; human-centered and explainable AI; affective computing; machine learning and computer vision.</p>
+  <div class="interests">
+    <p><strong>Interests:</strong> accessibility and assistive technology; tangible and non-visual interaction; human-centered and explainable AI; affective computing; machine learning and computer vision.</p>
+  </div>
 </section>
 
-<section>
+<section class="card" id="projects">
   <h2>Projects</h2>
 
   <article class="project">
+    <ul class="tags" aria-label="Topics"><li>HCI</li><li>Accessibility</li><li>Tangible interaction</li></ul>
     <h3>Shape Before Braille: low-cost physical controls for non-visual computer access</h3>
     <p class="meta">HCI Research Intern (Jun&ndash;Oct 2026), now Research Collaborator, AIUB &middot; Supervisor: Prof. Dr. Khandaker Tabin Hasan</p>
     <figure id="controller-figure">
@@ -104,6 +221,7 @@
   </article>
 
   <article class="project">
+    <ul class="tags" aria-label="Topics"><li>Machine learning</li><li>Physiological signals</li></ul>
     <h3>Predicting when a therapist needs to step in, from physiological signals</h3>
     <p class="meta">Undergraduate thesis, AIUB &middot; Supervisor: Prof. Dr. Dip Nandi</p>
     <p>Machine learning on multimodal physiological signals to predict when a therapist needs to step in with a child with autism.</p>
@@ -116,6 +234,7 @@
   </article>
 
   <article class="project">
+    <ul class="tags" aria-label="Topics"><li>Machine learning</li><li>Time series</li></ul>
     <h3>Forecasting crime trends in Bangladesh with machine learning</h3>
     <p class="meta">Published at IEEE COMPAS 2025</p>
     <p>Time-series forecasting of crime trends in Bangladesh before and after the 2024 political shift.</p>
@@ -127,6 +246,7 @@
   </article>
 
   <article class="project">
+    <ul class="tags" aria-label="Topics"><li>Computer vision</li><li>Medical imaging</li></ul>
     <h3>Nuclei segmentation in histopathology images</h3>
     <p class="meta">Journal manuscript, under review at <em>Array</em> (Elsevier)</p>
     <p>Co-author of a journal manuscript that proposes a segmentation network for cell nuclei in histopathology images. Finding and outlining each nucleus is a basic step in computational pathology, and it is difficult because nuclei often touch or overlap and their appearance changes with staining.</p>
@@ -134,7 +254,7 @@
   </article>
 </section>
 
-<section>
+<section class="card" id="ongoing">
   <h2>Ongoing work</h2>
   <ul class="ongoing">
     <li><strong>Computer vision:</strong> explainability of class activation map (CAM) methods; medical image segmentation.</li>
@@ -142,12 +262,12 @@
   </ul>
 </section>
 
-<section>
+<section class="card" id="publications">
   <h2>Publications</h2>
   <p class="pub">T. K. Sarker, D. R. Dip, <strong>A. A. Hasib</strong>, M. T. H. Sadi, D. Sarker. Forecasting Crime Trends in Bangladesh Through a Pre and Post 2024 Political Shift Analysis Using Machine Learning. <span class="venue">2nd IEEE Conference on Computing Applications and Systems (COMPAS 2025), Kushtia, Bangladesh, October 2025.</span> <a href="https://www.researchgate.net/publication/400738434_Forecasting_Crime_Trends_in_Bangladesh_Through_a_Pre_and_Post_2024_Political_Shift_Analysis_Using_Machine_Learning">ResearchGate</a></p>
 </section>
 
-<section>
+<section class="card" id="skills">
   <h2>Skills</h2>
   <dl class="skills">
     <dt>Programming</dt><dd>Python, R, C++, Java; also C#, PHP, JavaScript, HTML and CSS</dd>
@@ -157,8 +277,9 @@
   </dl>
 </section>
 
-<footer>Last updated November 2026</footer>
+<footer>Last updated December 2026</footer>
 
 </main>
+</div>
 </body>
 </html>
