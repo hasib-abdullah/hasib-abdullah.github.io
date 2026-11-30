@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdullah Al Hasib</title>
+<meta name="description" content="Abdullah Al Hasib: HCI and accessibility research, with a background in machine learning. BSc CSE, AIUB.">
+<style>
+  :root{
+    --ink:#1d2326; --soft:#5b6469; --faint:#8a9297; --line:#e3e6e8;
+    --paper:#ffffff; --tint:#f5f7f7; --accent:#1f6f6a;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0; background:var(--paper); color:var(--ink);
+       font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  main{max-width:760px; margin:0 auto; padding:56px 24px 72px}
+  a{color:var(--accent); text-decoration-thickness:1px; text-underline-offset:2px}
+  a:hover{text-decoration-thickness:2px}
+  h1{font:600 38px/1.15 Georgia,"Times New Roman",serif; margin:0 0 6px; letter-spacing:-.01em}
+  .role{color:var(--soft); margin:0 0 14px}
+  .links{display:flex; flex-wrap:wrap; gap:6px 18px; margin:0; padding:0; list-style:none; font-size:15px}
+  h2{font:600 13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+     text-transform:uppercase; letter-spacing:.12em; color:var(--faint);
+     margin:52px 0 16px; padding-bottom:8px; border-bottom:1px solid var(--line)}
+  p{margin:0 0 12px}
+  .project{margin:0 0 40px}
+  .project h3{font:600 21px/1.3 Georgia,"Times New Roman",serif; margin:0 0 4px}
+  .meta{color:var(--soft); font-size:15px; margin:0 0 12px}
+  .project ul{margin:8px 0 0; padding-left:20px}
+  .project li{margin:0 0 6px}
+  .label{font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--faint); margin:14px 0 2px}
+  figure{margin:16px 0 18px}
+  figure img{display:block; width:100%; height:auto; border-radius:6px; border:1px solid var(--line); background:var(--tint)}
+  figcaption{font-size:14px; color:var(--soft); margin-top:8px}
+  .pub{margin:0 0 18px}
+  .pub .venue{color:var(--soft)}
+  .skills{display:grid; grid-template-columns:170px 1fr; gap:6px 16px; margin:0}
+  .skills dt{font-weight:600}
+  .skills dd{margin:0; color:var(--ink)}
+  footer{margin-top:56px; padding-top:16px; border-top:1px solid var(--line); color:var(--faint); font-size:14px}
+  @media (max-width:560px){
+    main{padding:36px 18px 56px}
+    h1{font-size:31px}
+    .skills{grid-template-columns:1fr; gap:0}
+    .skills dd{margin-bottom:10px}
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Abdullah Al Hasib</h1>
+  <p class="role">BSc in Computer Science and Engineering, American International University&ndash;Bangladesh (AIUB), Dhaka</p>
+  <ul class="links">
+    <li><a href="mailto:hasib.abdullah82@gmail.com">hasib.abdullah82@gmail.com</a></li>
+    <li><a href="Abdullah_Al_Hasib_CV.pdf">CV (PDF)</a></li>
+    <li><a href="https://www.researchgate.net/profile/Abdullah-Hasib-11">ResearchGate</a></li>
+    <li><a href="https://orcid.org/0009-0000-7159-0763">ORCID</a></li>
+    <li><a href="https://www.linkedin.com/in/abdullah-al-hasib-9115a2232">LinkedIn</a></li>
+  </ul>
+</header>
+
+<section>
+  <h2>About</h2>
+  <p>I work in human-computer interaction and accessibility, with a background in machine learning. I designed and built a low-cost, shape-coded tactile controller that helps blind and low-vision people find computer controls by touch, and evaluated it with 16 blind and low-vision participants. My undergraduate thesis applied machine learning to multimodal physiological signals to predict when a therapist needs to step in with a child with autism.</p>
+  <p>I am looking for a funded, thesis-based MSc or PhD position starting in Fall 2027.</p>
+  <p><strong>Interests:</strong> accessibility and assistive technology; tangible and non-visual interaction; human-centered and explainable AI; affective computing; machine learning and computer vision.</p>
+</section>
+
+<section>
+  <h2>Projects</h2>
+
+  <article class="project">
+    <h3>Shape Before Braille: low-cost physical controls for non-visual computer access</h3>
+    <p class="meta">HCI Research Intern (Jun&ndash;Oct 2026), now Research Collaborator, AIUB &middot; Supervisor: Prof. Dr. Khandaker Tabin Hasan</p>
+    <figure id="controller-figure">
+      <img src="controller.jpg" alt="The shape-coded tactile controller prototype: a panel of differently shaped physical controls with tactile labels and a rotary knob." onerror="this.closest('figure').remove()">
+      <figcaption>The prototype controller.</figcaption>
+    </figure>
+    <p>A shape-coded panel that lets blind and low-vision people find computer controls by touch. Users can read clipboard text, scroll and send preset messages, with spoken feedback in Bangla and English. It is low-cost and runs offline, for low-resource settings and user privacy.</p>
+    <p class="label">What I did</p>
+    <ul>
+      <li>Reviewed prior work on non-visual computer access and developed the concept and interaction design.</li>
+      <li>Built the hardware and the Python software: tactile labels, a rotary encoder and spoken feedback.</li>
+      <li>Used Fitts&rsquo; law to guide the size and spacing of the controls, and added confirmations for sensitive actions and long-press controls to guard against accidental activation.</li>
+      <li>Planned and ran an evaluation with 16 blind and low-vision participants at an organization in Dhaka; most used the prototype comfortably.</li>
+    </ul>
+    <p class="label">Status</p>
+    <p>A poster paper on the design and evaluation is in preparation.</p>
+  </article>
+
+  <article class="project">
+    <h3>Predicting when a therapist needs to step in, from physiological signals</h3>
+    <p class="meta">Undergraduate thesis, AIUB &middot; Supervisor: Prof. Dr. Dip Nandi</p>
+    <p>Machine learning on multimodal physiological signals to predict when a therapist needs to step in with a child with autism.</p>
+    <p class="label">What I did</p>
+    <ul>
+      <li>Built the machine-learning pipeline on a public multimodal dataset of wearable signals and game data.</li>
+      <li>Audited the training labels and found duplicated label files across participants.</li>
+      <li>Wrote the thesis manuscript.</li>
+    </ul>
+  </article>
+
+  <article class="project">
+    <h3>Forecasting crime trends in Bangladesh with machine learning</h3>
+    <p class="meta">Published at IEEE COMPAS 2025</p>
+    <p>Time-series forecasting of crime trends in Bangladesh before and after the 2024 political shift.</p>
+    <p class="label">What I did</p>
+    <ul>
+      <li>Primary implementer and analyst: cleaned the data and built time-series features.</li>
+      <li>Compared Random Forest, XGBoost, LightGBM, Prophet and regression models.</li>
+    </ul>
+  </article>
+
+  <article class="project">
+    <h3>Nuclei segmentation</h3>
+    <p class="meta">Journal manuscript, under review</p>
+    <p>Co-author of a journal manuscript on nuclei segmentation.</p>
+  </article>
+</section>
+
+<section>
+  <h2>Publications</h2>
+  <p class="pub">T. K. Sarker, D. R. Dip, <strong>A. A. Hasib</strong>, M. T. H. Sadi, D. Sarker. Forecasting Crime Trends in Bangladesh Through a Pre and Post 2024 Political Shift Analysis Using Machine Learning. <span class="venue">2nd IEEE Conference on Computing Applications and Systems (COMPAS 2025), Kushtia, Bangladesh, October 2025.</span> <a href="https://www.researchgate.net/publication/400738434_Forecasting_Crime_Trends_in_Bangladesh_Through_a_Pre_and_Post_2024_Political_Shift_Analysis_Using_Machine_Learning">ResearchGate</a></p>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Programming</dt><dd>Python, R, C++, Java; also C#, PHP, JavaScript, HTML and CSS</dd>
+    <dt>ML / deep learning</dt><dd>scikit-learn, TensorFlow, PyTorch, XGBoost, LightGBM, Prophet</dd>
+    <dt>Prototyping</dt><dd>Arduino, rotary encoders, tactile and audio interfaces</dd>
+    <dt>Research methods</dt><dd>User evaluation with blind and low-vision participants, literature review and study planning, data cleaning and label auditing, model comparison and cross-validation</dd>
+  </dl>
+</section>
+
+<footer>Last updated November 2026</footer>
+
+</main>
+</body>
+</html>
