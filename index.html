@@ -33,6 +33,10 @@
   figure{margin:16px 0 18px}
   figure img{display:block; width:100%; height:auto; border-radius:6px; border:1px solid var(--line); background:var(--tint)}
   figcaption{font-size:14px; color:var(--soft); margin-top:8px}
+  figure.video video{display:block; width:auto; height:auto; max-width:100%; max-height:72vh; margin:0 auto; border-radius:6px; border:1px solid var(--line); background:#000}
+  figure.video figcaption{text-align:center}
+  .ongoing{margin:0; padding-left:20px}
+  .ongoing li{margin:0 0 6px}
   .pub{margin:0 0 18px}
   .pub .venue{color:var(--soft)}
   .skills{display:grid; grid-template-columns:170px 1fr; gap:6px 16px; margin:0}
@@ -76,10 +80,18 @@
     <h3>Shape Before Braille: low-cost physical controls for non-visual computer access</h3>
     <p class="meta">HCI Research Intern (Jun&ndash;Oct 2026), now Research Collaborator, AIUB &middot; Supervisor: Prof. Dr. Khandaker Tabin Hasan</p>
     <figure id="controller-figure">
-      <img src="controller.jpg" alt="The shape-coded tactile controller prototype: a panel of differently shaped physical controls with tactile labels and a rotary knob." onerror="this.closest('figure').remove()">
-      <figcaption>The prototype controller.</figcaption>
+      <img src="controller.jpg" width="1440" height="991" alt="Top view of the prototype: a black panel with buttons in different colors and shapes (a red round button; yellow, orange and wood-colored round buttons marked with one, two and three raised lines; a blue square; a green octagon; a purple star), a white gear-shaped knob, and a printed button guide." onerror="this.closest('figure').remove()">
+      <figcaption>The prototype, seen from above.</figcaption>
     </figure>
     <p>A shape-coded panel that lets blind and low-vision people find computer controls by touch. Users can read clipboard text, scroll and send preset messages, with spoken feedback in Bangla and English. It is low-cost and runs offline, for low-resource settings and user privacy.</p>
+    <p class="label">Demo</p>
+    <figure class="video">
+      <video controls preload="none" playsinline poster="demo-poster.jpg" width="720" height="1280">
+        <source src="demo.mp4" type="video/mp4">
+        <a href="demo.mp4">Download the demo video (MP4, 21 MB)</a>
+      </video>
+      <figcaption>I explain the prototype and show it in use (2 min 39 s).</figcaption>
+    </figure>
     <p class="label">What I did</p>
     <ul>
       <li>Reviewed prior work on non-visual computer access and developed the concept and interaction design.</li>
@@ -88,7 +100,7 @@
       <li>Planned and ran an evaluation with 16 blind and low-vision participants at an organization in Dhaka; most used the prototype comfortably.</li>
     </ul>
     <p class="label">Status</p>
-    <p>A poster paper on the design and evaluation is in preparation.</p>
+    <p>A poster paper and a journal manuscript on the design and evaluation are in preparation.</p>
   </article>
 
   <article class="project">
@@ -119,6 +131,14 @@
     <p class="meta">Journal manuscript, under review</p>
     <p>Co-author of a journal manuscript on nuclei segmentation.</p>
   </article>
+</section>
+
+<section>
+  <h2>Ongoing work</h2>
+  <ul class="ongoing">
+    <li><strong>Computer vision:</strong> explainability of class activation map (CAM) methods; medical image segmentation.</li>
+    <li><strong>Agentic AI:</strong> a systematic literature review on securing LLM-based agents.</li>
+  </ul>
 </section>
 
 <section>
